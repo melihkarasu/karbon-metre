@@ -44,10 +44,10 @@
           </label>
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
-              <input type="url" id="input-site-url" value="https://github.com" placeholder="https://example.com" onkeyup="if(event.key==='Enter') runCarbonAnalysis()" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-lime-400 focus:outline-none font-mono">
+              <input type="url" id="input-site-url" value="https://github.com" placeholder="https://example.com" data-vibe-onkeydown="enter|runCarbonAnalysis" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-lime-400 focus:outline-none font-mono">
               <span class="absolute left-3.5 top-3.5 text-mistral-stone text-base"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
             </div>
-            <button onclick="runCarbonAnalysis()" id="btn-analyze" class="px-7 py-3 rounded-xl bg-white from-lime-500 to-emerald-600 hover:from-lime-400 hover:to-emerald-500 text-slate-950 font-black text-sm transition shadow-lg shadow-lime-500/20 shrink-0 flex items-center justify-center gap-2">
+            <button data-vibe-onclick="runCarbonAnalysis" id="btn-analyze" class="px-7 py-3 rounded-xl bg-white from-lime-500 to-emerald-600 hover:from-lime-400 hover:to-emerald-500 text-slate-950 font-black text-sm transition shadow-lg shadow-lime-500/20 shrink-0 flex items-center justify-center gap-2">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span> Ayak İzini Ölç
             </button>
           </div>
@@ -56,11 +56,11 @@
         <!-- Hızlı Popüler Siteler -->
         <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
           <span class="text-mistral-stone text-[11px]">Hızlı Örnekler:</span>
-          <button onclick="quickAnalyze('https://github.com')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">GitHub</button>
-          <button onclick="quickAnalyze('https://google.com')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Google</button>
-          <button onclick="quickAnalyze('https://wikipedia.org')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Wikipedia</button>
-          <button onclick="quickAnalyze('https://apple.com')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Apple</button>
-          <button onclick="quickAnalyze('https://www.turkiye.gov.tr')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">e-Devlet</button>
+          <button data-vibe-onclick="quickAnalyze|s:aHR0cHM6Ly9naXRodWIuY29t" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">GitHub</button>
+          <button data-vibe-onclick="quickAnalyze|s:aHR0cHM6Ly9nb29nbGUuY29t" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Google</button>
+          <button data-vibe-onclick="quickAnalyze|s:aHR0cHM6Ly93aWtpcGVkaWEub3Jn" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Wikipedia</button>
+          <button data-vibe-onclick="quickAnalyze|s:aHR0cHM6Ly9hcHBsZS5jb20=" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Apple</button>
+          <button data-vibe-onclick="quickAnalyze|s:aHR0cHM6Ly93d3cudHVya2l5ZS5nb3YudHI=" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">e-Devlet</button>
         </div>
       </div>
 
@@ -148,7 +148,7 @@
 
           <!-- Ziyaretçi Slider'ı -->
           <div class="space-y-1">
-            <input type="range" id="input-visitors-slider" min="1000" max="100000" step="1000" value="10000" oninput="updateSimulatedImpact()" class="w-full accent-lime-400 cursor-pointer">
+            <input type="range" id="input-visitors-slider" min="1000" max="100000" step="1000" value="10000" data-vibe-oninput="updateSimulatedImpact" class="w-full accent-lime-400 cursor-pointer">
             <div class="flex justify-between text-[10px] text-mistral-stone font-mono">
               <span>1.000 Ziyaretçi</span>
               <span>25.000</span>
@@ -201,7 +201,7 @@
                 Kendi web sitenizin footer veya hakkımızda alanına ekleyebileceğiniz dinamik eko-rozet:
               </p>
             </div>
-            <button onclick="copyBadgeSnippet()" class="px-4 py-2 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition flex items-center gap-1.5 shadow">
+            <button data-vibe-onclick="copyBadgeSnippet" class="px-4 py-2 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition flex items-center gap-1.5 shadow">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Kodu Kopyala
             </button>
           </div>
@@ -240,7 +240,7 @@
             </h3>
             <p class="text-mistral-slate text-xs">Daha önce analiz ettiğiniz sitelerin eko-skor karnesi.</p>
           </div>
-          <button onclick="clearRecentScans()" class="text-xs text-rose-400 hover:underline">Geçmişi Temizle</button>
+          <button data-vibe-onclick="clearRecentScans" class="text-xs text-rose-400 hover:underline">Geçmişi Temizle</button>
         </div>
 
         <div id="recent-scans-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">

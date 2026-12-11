@@ -8,6 +8,16 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
   return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
 };
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function safeCopyToClipboard(text, msg) {
   if (window.copyToClipboard) {
     window.copyToClipboard(text, msg);
@@ -208,7 +218,7 @@ const STORAGE_KEY = '***';
 
           empty.classList.add('hidden');
           grid.innerHTML = list.map(item => `
-            <div class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-lime-500/40 transition cursor-pointer flex items-center justify-between" onclick="quickAnalyze('https://${item.cleanHost}')">
+            <div class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-lime-500/40 transition cursor-pointer flex items-center justify-between" data-vibe-onclick="quickAnalyze|t:https://${item.cleanHost}>
               <div class="min-w-0 pr-2">
                 <h4 class="font-bold text-xs text-mistral-ink truncate">${item.cleanHost}</h4>
                 <div class="flex items-center gap-1.5 text-[10px] text-mistral-slate mt-0.5">
@@ -241,3 +251,4 @@ const STORAGE_KEY = '***';
         document.addEventListener('DOMContentLoaded', () => {
           renderRecentScans();
         });
+window.quickAnalyze = quickAnalyze;
