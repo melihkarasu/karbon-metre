@@ -29,6 +29,7 @@ Bu uygulama herhangi bir özel API anahtarı veya yetkilendirme **gerektirmez**:
 - **Emisyon Standardı:** [Sustainable Web Design (SWD) Model v4](https://sustainablewebdesign.org/calculating-digital-emissions/).
 
 ## 🛠️ Teknik Detaylar
+- **API Source:** The Green Web Foundation API (api.thegreenwebfoundation.org) + SWD Karbon Modeli + SVG Rozet Üretici
 - **Styling:** Tailwind CSS & Mistral AI Design System
 - **Storage:** Browser LocalStorage API
 - **Standartlar:** SWD v4 & The Green Web Foundation
@@ -41,7 +42,7 @@ Bu uygulama herhangi bir özel API anahtarı veya yetkilendirme **gerektirmez**:
 - **[VoltAgent / awesome-design-md](https://github.com/VoltAgent/awesome-design-md):** Mistral AI Tasarım Sistemi.
 
 ## 📜 Lisans
-MIT Lisansı altında açık kaynak olarak paylaşılmıştır.
+[MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
 
 ---
 Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.com/melihkarasu) ziyaret edebilirsiniz.
@@ -52,7 +53,3 @@ Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.
 ## 🧩 Proje Hakkında
 
 Bu uygulama, [VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps) mikro uygulama koleksiyonunun bir parçası olarak üretilmiş açık kaynak standalone sürümdür.
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
